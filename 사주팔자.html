@@ -49,7 +49,6 @@
             background-image: radial-gradient(#E8DEC8 0.75px, transparent 0.75px);
             background-size: 20px 20px;
         }
-        /* Custom Scrollbar for Daewoon Timeline */
         .custom-scrollbar::-webkit-scrollbar {
             height: 6px;
         }
@@ -99,7 +98,7 @@
     <!-- Main Container -->
     <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 space-y-8">
 
-        <!-- Alert / Message Toast Box (Replacing alert()) -->
+        <!-- Alert / Message Toast Box -->
         <div id="toastBox" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-[#1C1917] text-white px-5 py-3.5 rounded-xl shadow-2xl border border-gold-500/50 flex items-center space-x-3 transition-all duration-300">
             <i id="toastIcon" class="fa-solid fa-circle-info text-gold-400 text-lg"></i>
             <span id="toastMessage" class="text-sm font-medium">메시지 내용</span>
@@ -205,7 +204,7 @@
             </form>
         </section>
 
-        <!-- Result Dashboard (Hidden initially until analyzed, auto-runs on load with default/sample) -->
+        <!-- Result Dashboard -->
         <div id="resultSection" class="space-y-8 hidden">
 
             <!-- Profile Summary Banner -->
@@ -240,13 +239,11 @@
                     </div>
                 </div>
 
-                <!-- 4 Pillars Grid (Right to Left traditional order: 시주 | 일주 | 월주 | 연주) -->
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5" id="pillarsGrid">
-                    <!-- Rendered dynamically via JS -->
-                </div>
+                <!-- 4 Pillars Grid -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5" id="pillarsGrid"></div>
             </section>
 
-            <!-- 3. Five Elements (오행 분석) & Strength/Yongsin (신강/신약 및 용신) -->
+            <!-- 3. Five Elements & Strength/Yongsin -->
             <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 <!-- Five Elements Chart -->
                 <div class="lg:col-span-7 bg-white/95 rounded-2xl p-6 sm:p-8 saju-card-shadow border border-hanji-200 flex flex-col justify-between">
@@ -259,17 +256,13 @@
                             <span class="text-xs text-stone-500">지지 지장간 가중치 반영</span>
                         </div>
 
-                        <div id="elementsChartContainer" class="space-y-4">
-                            <!-- Bars rendered by JS -->
-                        </div>
+                        <div id="elementsChartContainer" class="space-y-4"></div>
                     </div>
 
-                    <div id="elementsSummaryBox" class="mt-6 p-4 rounded-xl bg-hanji-100/70 border border-hanji-200 text-sm text-hanji-800 leading-relaxed">
-                        <!-- Summary text -->
-                    </div>
+                    <div id="elementsSummaryBox" class="mt-6 p-4 rounded-xl bg-hanji-100/70 border border-hanji-200 text-sm text-hanji-800 leading-relaxed"></div>
                 </div>
 
-                <!-- Strength (신강/신약) & Yongsin (용신) -->
+                <!-- Strength & Yongsin -->
                 <div class="lg:col-span-5 bg-white/95 rounded-2xl p-6 sm:p-8 saju-card-shadow border border-hanji-200 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center gap-2.5 border-b border-hanji-200 pb-4 mb-6">
@@ -310,13 +303,11 @@
                         </div>
                     </div>
 
-                    <div id="yongsinAdviceBox" class="p-4 rounded-xl bg-[#1C1917] text-stone-200 text-xs leading-relaxed border border-gold-500/30">
-                        <!-- Luck boosting tips -->
-                    </div>
+                    <div id="yongsinAdviceBox" class="p-4 rounded-xl bg-[#1C1917] text-stone-200 text-xs leading-relaxed border border-gold-500/30"></div>
                 </div>
             </section>
 
-            <!-- 4. Daewoon Timeline (대운 흐름) -->
+            <!-- 4. Daewoon Timeline -->
             <section class="bg-white/95 rounded-2xl p-6 sm:p-8 saju-card-shadow border border-hanji-200">
                 <div class="flex flex-wrap items-center justify-between gap-2 border-b border-hanji-200 pb-4 mb-6">
                     <div class="flex items-center gap-2.5">
@@ -332,12 +323,10 @@
                 <p class="text-xs text-stone-500 mb-4">※ 사주 명리학에서 대운은 10년마다 바뀌는 인생의 계절과 환경을 의미합니다. 현재 나이에 해당하는 대운이 강조 표시됩니다.</p>
 
                 <!-- Horizontal Scroll Timeline -->
-                <div id="daewoonTimeline" class="flex overflow-x-auto custom-scrollbar gap-3 pb-3">
-                    <!-- Rendered dynamically via JS -->
-                </div>
+                <div id="daewoonTimeline" class="flex overflow-x-auto custom-scrollbar gap-3 pb-3"></div>
             </section>
 
-            <!-- 5. Detailed Saju Reading Report (종합 사주 풀이 리포트) -->
+            <!-- 5. Detailed Saju Reading Report -->
             <section class="bg-white/95 rounded-2xl p-6 sm:p-8 saju-card-shadow border border-hanji-200">
                 <div class="flex items-center gap-2.5 border-b border-hanji-200 pb-4 mb-6">
                     <span class="w-2 h-6 bg-gold-500 rounded-full"></span>
@@ -367,9 +356,7 @@
                 </div>
 
                 <!-- Report Content Display -->
-                <div id="reportContentArea" class="bg-hanji-50/70 rounded-2xl p-6 sm:p-7 border border-hanji-200 min-h-[220px] leading-relaxed text-hanji-900">
-                    <!-- Dynamic Content -->
-                </div>
+                <div id="reportContentArea" class="bg-hanji-50/70 rounded-2xl p-6 sm:p-7 border border-hanji-200 min-h-[220px] leading-relaxed text-hanji-900"></div>
             </section>
 
         </div>
@@ -389,9 +376,6 @@
 
     <!-- Core Saju & Manseryeok Engine -->
     <script>
-        /**
-         * 1. 사주명리학 기초 데이터 상수 정의
-         */
         const CHEONGAN = [
             { hanja: '甲', hangul: '갑', element: '목', yinyang: '양', desc: '거목(巨木) · 진취적 리더십' },
             { hanja: '乙', hangul: '을', element: '목', yinyang: '음', desc: '화초(花草) · 유연한 적응력' },
@@ -420,104 +404,28 @@
             { hanja: '亥', hangul: '해', element: '수', yinyang: '음', animal: '돼지', hidden: ['戊', '甲', '壬'], mainHidden: '壬' }
         ];
 
-        // 오행 색상 및 스타일 매핑
         const ELEMENT_STYLES = {
-            '목': {
-                bg: 'bg-emerald-600',
-                softBg: 'bg-emerald-50',
-                border: 'border-emerald-300',
-                text: 'text-emerald-800',
-                badgeText: 'text-white',
-                bar: 'bg-emerald-500',
-                hanja: '木',
-                colorName: '청색/초록색',
-                direction: '동쪽',
-                organ: '간·담낭·눈'
-            },
-            '화': {
-                bg: 'bg-rose-600',
-                softBg: 'bg-rose-50',
-                border: 'border-rose-300',
-                text: 'text-rose-800',
-                badgeText: 'text-white',
-                bar: 'bg-rose-500',
-                hanja: '火',
-                colorName: '적색/분홍색',
-                direction: '남쪽',
-                organ: '심장·소장·혈관'
-            },
-            '토': {
-                bg: 'bg-amber-500',
-                softBg: 'bg-amber-50',
-                border: 'border-amber-300',
-                text: 'text-amber-900',
-                badgeText: 'text-white',
-                bar: 'bg-amber-500',
-                hanja: '土',
-                colorName: '황색/베이지색',
-                direction: '중앙',
-                organ: '비장·위장·소화기'
-            },
-            '금': {
-                bg: 'bg-slate-200',
-                softBg: 'bg-slate-100',
-                border: 'border-slate-300',
-                text: 'text-slate-800',
-                badgeText: 'text-slate-900',
-                bar: 'bg-slate-400',
-                hanja: '金',
-                colorName: '백색/은색/회색',
-                direction: '서쪽',
-                organ: '폐·대장·호흡기'
-            },
-            '수': {
-                bg: 'bg-slate-900',
-                softBg: 'bg-indigo-50',
-                border: 'border-slate-400',
-                text: 'text-slate-900',
-                badgeText: 'text-white',
-                bar: 'bg-slate-800',
-                hanja: '水',
-                colorName: '흑색/남색',
-                direction: '북쪽',
-                organ: '신장·방광·비뇨기'
-            }
+            '목': { bg: 'bg-emerald-600', softBg: 'bg-emerald-50', border: 'border-emerald-300', text: 'text-emerald-800', badgeText: 'text-white', bar: 'bg-emerald-500', hanja: '木', colorName: '청색/초록색', direction: '동쪽', organ: '간·담낭·눈' },
+            '화': { bg: 'bg-rose-600', softBg: 'bg-rose-50', border: 'border-rose-300', text: 'text-rose-800', badgeText: 'text-white', bar: 'bg-rose-500', hanja: '火', colorName: '적색/분홍색', direction: '남쪽', organ: '심장·소장·혈관' },
+            '토': { bg: 'bg-amber-500', softBg: 'bg-amber-50', border: 'border-amber-300', text: 'text-amber-900', badgeText: 'text-white', bar: 'bg-amber-500', hanja: '土', colorName: '황색/베이지색', direction: '중앙', organ: '비장·위장·소화기' },
+            '금': { bg: 'bg-slate-200', softBg: 'bg-slate-100', border: 'border-slate-300', text: 'text-slate-800', badgeText: 'text-slate-900', bar: 'bg-slate-400', hanja: '金', colorName: '백색/은색/회색', direction: '서쪽', organ: '폐·대장·호흡기' },
+            '수': { bg: 'bg-slate-900', softBg: 'bg-indigo-50', border: 'border-slate-400', text: 'text-slate-900', badgeText: 'text-white', bar: 'bg-slate-800', hanja: '水', colorName: '흑색/남색', direction: '북쪽', organ: '신장·방광·비뇨기' }
         };
 
-        // 12운성 테이블 (일간 인덱스 0~9 -> 지지 0(子)~11(亥) 순서)
         const TWELVE_STAGES_NAMES = ['장생', '목욕', '관대', '건록', '제왕', '쇠', '병', '사', '묘', '절', '태', '양'];
-        // 각 일간별 '장생'이 시작되는 지지 인덱스 (子=0, 丑=1, 寅=2, 卯=3, 辰=4, 巳=5, 午=6, 未=7, 申=8, 酉=9, 戌=10, 亥=11)
-        // 양간은 순행(+1), 음간은 역행(-1)
-        const JANGSAENG_START = [
-            11, // 甲 -> 亥(11) 장생, 순행
-            6,  // 乙 -> 午(6) 장생, 역행
-            2,  // 丙 -> 寅(2) 장생, 순행
-            9,  // 丁 -> 酉(9) 장생, 역행
-            2,  // 戊 -> 寅(2) 장생, 순행
-            9,  // 己 -> 酉(9) 장생, 역행
-            5,  // 庚 -> 巳(5) 장생, 순행
-            0,  // 辛 -> 子(0) 장생, 역행
-            8,  // 壬 -> 申(8) 장생, 순행
-            3   // 癸 -> 卯(3) 장생, 역행
-        ];
+        const JANGSAENG_START = [11, 6, 2, 9, 2, 9, 5, 0, 8, 3];
 
-        // 전역 상태 저장 (탭 전환 시 재렌더링용)
         let currentAnalysisData = null;
 
-        /**
-         * 2. UI 유틸리티 함수
-         */
         function showToast(msg, isError = false) {
             const box = document.getElementById('toastBox');
             const icon = document.getElementById('toastIcon');
             const text = document.getElementById('toastMessage');
 
             text.textContent = msg;
-            if (isError) {
-                icon.className = 'fa-solid fa-circle-exclamation text-rose-400 text-lg';
-            } else {
-                icon.className = 'fa-solid fa-circle-check text-gold-400 text-lg';
-            }
+            icon.className = isError
+                ? 'fa-solid fa-circle-exclamation text-rose-400 text-lg'
+                : 'fa-solid fa-circle-check text-gold-400 text-lg';
 
             box.classList.remove('hidden');
             setTimeout(() => {
@@ -576,18 +484,13 @@
             showToast('예시 사주 데이터가 입력되어 분석이 완료되었습니다.');
         }
 
-        /**
-         * 3. 핵심 만세력 계산 엔진 (율리우스 적일 + 정밀 절입시각 기반)
-         */
         function getJulianDayNumber(year, month, day) {
-            // 그레고리력 -> 율리우스 적일(JDN) 표준 공식
             const a = Math.floor((14 - month) / 12);
             const y = year + 4800 - a;
             const m = month + 12 * a - 3;
             return day + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400) - 32045;
         }
 
-        //십성(十星) 계산 함수: dayMasterIdx(일간 0~9), targetIdx(대상 천간 0~9)
         function getTenGod(dayMasterIdx, targetIdx) {
             const me = CHEONGAN[dayMasterIdx];
             const target = CHEONGAN[targetIdx];
@@ -606,24 +509,19 @@
             return '';
         }
 
-        // 12운성 계산 함수: dayMasterIdx(0~9), branchIdx(0~11)
         function getTwelveStage(dayMasterIdx, branchIdx) {
             const startBranch = JANGSAENG_START[dayMasterIdx];
             const isYang = (dayMasterIdx % 2 === 0);
-            let offset;
-            if (isYang) {
-                offset = (branchIdx - startBranch + 12) % 12;
-            } else {
-                offset = (startBranch - branchIdx + 12) % 12;
-            }
+            let offset = isYang
+                ? (branchIdx - startBranch + 12) % 12
+                : (startBranch - branchIdx + 12) % 12;
             return TWELVE_STAGES_NAMES[offset];
         }
 
-        // 천간 한자로 인덱스 찾기
         function findGanIndex(hanja) {
             return CHEONGAN.findIndex(g => g.hanja === hanja);
         }
-        // 지지 한자로 인덱스 찾기
+
         function findZhiIndex(hanja) {
             return JIJI.findIndex(z => z.hanja === hanja);
         }
@@ -632,26 +530,52 @@
             if (event) event.preventDefault();
 
             try {
+                if (typeof Solar === 'undefined' || typeof Lunar === 'undefined') {
+                    showToast('만세력 라이브러리를 불러오는 중입니다. 잠시 후 다시 시도해주세요.', true);
+                    return;
+                }
+
                 const name = document.getElementById('userName').value.trim() || '의뢰인';
                 const gender = document.querySelector('input[name="gender"]:checked').value;
                 const calType = document.getElementById('calendarType').value;
                 const isLeap = document.getElementById('isLeapMonth').checked;
-                let year = parseInt(document.getElementById('birthYear').value, 10);
-                let month = parseInt(document.getElementById('birthMonth').value, 10);
-                let day = parseInt(document.getElementById('birthDay').value, 10);
+                const year = parseInt(document.getElementById('birthYear').value, 10);
+                const month = parseInt(document.getElementById('birthMonth').value, 10);
+                const day = parseInt(document.getElementById('birthDay').value, 10);
                 const unknownTime = document.getElementById('unknownTime').checked;
-                let hour = unknownTime ? 12 : parseInt(document.getElementById('birthHour').value, 10);
-                let minute = unknownTime ? 0 : parseInt(document.getElementById('birthMinute').value, 10);
+                const hour = unknownTime ? 12 : parseInt(document.getElementById('birthHour').value, 10);
+                const minute = unknownTime ? 0 : parseInt(document.getElementById('birthMinute').value, 10);
 
-                if (isNaN(year) || year < 1900 || year > 2100 || isNaN(month) || month < 1 || month > 12 || isNaN(day) || day < 1 || day > 31) {
-                    showToast('올바른 생년월일(1900~2100년)을 입력해주세요.', true);
+                if (
+                    isNaN(year) || year < 1900 || year > 2100 ||
+                    isNaN(month) || month < 1 || month > 12 ||
+                    isNaN(day) || day < 1 || day > 31 ||
+                    (!unknownTime && (isNaN(hour) || hour < 0 || hour > 23 || isNaN(minute) || minute < 0 || minute > 59))
+                ) {
+                    showToast('올바른 생년월일(1900~2100년)과 시간을 입력해주세요.', true);
                     return;
                 }
 
-                // Lunar / Solar 변환 처리 (lunar-javascript 활용)
+                // 양력 유효 날짜 검증 (예: 2월 30일 등 방지)
+                if (calType === 'solar') {
+                    const testDate = new Date(year, month - 1, day);
+                    if (testDate.getFullYear() !== year || testDate.getMonth() !== month - 1 || testDate.getDate() !== day) {
+                        showToast('존재하지 않는 양력 날짜입니다. 월과 일을 다시 확인해주세요.', true);
+                        return;
+                    }
+                }
+
+                // Lunar / Solar 변환 처리
                 let solarObj, lunarObj;
                 if (calType === 'lunar') {
-                    // 음력 -> 양력 변환 (윤달은 음수 월로 전달)
+                    // 윤달 존재 여부 확인
+                    if (isLeap) {
+                        const leapMonthOfYear = LunarYear.fromYear(year).getLeapMonth();
+                        if (leapMonthOfYear !== month) {
+                            showToast(`${year}년 음력에는 윤${month}월이 없습니다.`, true);
+                            return;
+                        }
+                    }
                     const lunarMonthParam = isLeap ? -month : month;
                     lunarObj = Lunar.fromYmdHms(year, lunarMonthParam, day, hour, minute, 0);
                     solarObj = lunarObj.getSolar();
@@ -665,96 +589,67 @@
                 const sDay = solarObj.getDay();
 
                 // 한국 시간(KST) 야자시(23:30 이후) 일진 변경 처리
-                // 전통 한국 만세력은 23:30 ~ 23:59를 다음 날의 자시(야자시)로 보아 일주를 다음날로 넘김
                 let effectiveSolarForDay = solarObj;
                 let isYajasi = false;
-                if (!unknownTime && (hour === 23 && minute >= 30)) {
+                if (!unknownTime && hour === 23 && minute >= 30) {
                     effectiveSolarForDay = solarObj.next(1);
                     isYajasi = true;
                 }
 
-                // 정밀 절기(입춘, 12절기) 기반 연주·월주 산출을 위해 lunar-javascript의 EightChar 엔진 활용
-                // EightChar는 초 단위 절입시각(立春, 驚蟄 등)을 정확히 비교하여 연주와 월주를 결정함
+                // 정밀 절기(입춘, 12절기) 기반 연주·월주 산출
                 const exactSolarForJieqi = Solar.fromYmdHms(sYear, sMonth, sDay, hour, minute, 0);
                 const exactLunar = exactSolarForJieqi.getLunar();
                 const eightChar = exactLunar.getEightChar();
 
-                // 연주 (입춘 기준)
-                const yearGanZhi = eightChar.getYearExact(); // 입춘 시각 기준 정확한 연주
+                // [수정됨] lunar-javascript 표준 메서드 getYear(), getMonth() 사용 (절입시각 기준 자동 반영)
+                const yearGanZhi = eightChar.getYear();
                 const yearGanIdx = findGanIndex(yearGanZhi[0]);
                 const yearZhiIdx = findZhiIndex(yearGanZhi[1]);
 
-                // 월주 (12절기 절입시각 기준)
-                const monthGanZhi = eightChar.getMonthExact(); // 절입시각 기준 정확한 월주
+                const monthGanZhi = eightChar.getMonth();
                 const monthGanIdx = findGanIndex(monthGanZhi[0]);
                 const monthZhiIdx = findZhiIndex(monthGanZhi[1]);
 
-                // 일주 (율리우스 적일 JDN 기반 검증 계산)
-                // JDN 기준 60갑자 공식: (JDN + 49) % 60 -> 0:甲子 ...
+                // 일주 (율리우스 적일 JDN 기반 계산)
                 const jdn = getJulianDayNumber(effectiveSolarForDay.getYear(), effectiveSolarForDay.getMonth(), effectiveSolarForDay.getDay());
                 const sexagenaryDayIdx = (jdn + 49) % 60;
                 const dayGanIdx = sexagenaryDayIdx % 10;
                 const dayZhiIdx = sexagenaryDayIdx % 12;
 
-                // 시주 (시두법: 일간에 따른 시간 천간 결정, 한국 KST 30분 단위 시진 적용)
+                // 시주 (한국 표준시 기준 30분 단위 시진 적용)
                 let timeGanIdx = -1;
                 let timeZhiIdx = -1;
                 if (!unknownTime) {
                     const totalMinutes = hour * 60 + minute;
-                    // 한국 표준시 기준 12시진 경계 (23:30~01:29 子, 01:30~03:29 丑 ...)
                     const adjustedMinutes = (totalMinutes + 30) % 1440;
                     timeZhiIdx = Math.floor(adjustedMinutes / 120);
-                    // 시두법 공식: (일간인덱스 % 5) * 2 + 시지인덱스
                     timeGanIdx = ((dayGanIdx % 5) * 2 + timeZhiIdx) % 10;
                 }
 
                 // 현재 절기 정보 추출
                 const prevJie = exactLunar.getPrevJie();
                 const nextJie = exactLunar.getNextJie();
-                const jieqiText = `${prevJie.getName()}(${prevJie.getSolar().toYmd()}) ~ ${nextJie.getName()}(${nextJie.getSolar().toYmd()}) 사이 출생`;
+                const jieqiText = `${prevJie.getName()}(${prevJie.getSolar().toYmd()}) ~ ${nextJie.getSolar().toYmd()} ${nextJie.getName()} 사이 출생`;
 
                 // 사주 원국 객체 구성
                 const pillars = [
-                    {
-                        label: '시주 (時柱)',
-                        subLabel: '말년·자식·결실',
-                        ganIdx: timeGanIdx,
-                        zhiIdx: timeZhiIdx,
-                        isUnknown: unknownTime
-                    },
-                    {
-                        label: '일주 (日柱)',
-                        subLabel: '나 자신·배우자',
-                        ganIdx: dayGanIdx,
-                        zhiIdx: dayZhiIdx,
-                        isDayMaster: true
-                    },
-                    {
-                        label: '월주 (月柱)',
-                        subLabel: '청년·사회·직업',
-                        ganIdx: monthGanIdx,
-                        zhiIdx: monthZhiIdx
-                    },
-                    {
-                        label: '연주 (年柱)',
-                        subLabel: '초년·조상·뿌리',
-                        ganIdx: yearGanIdx,
-                        zhiIdx: yearZhiIdx
-                    }
+                    { label: '시주 (時柱)', subLabel: '말년·자식·결실', ganIdx: timeGanIdx, zhiIdx: timeZhiIdx, isUnknown: unknownTime },
+                    { label: '일주 (日柱)', subLabel: '나 자신·배우자', ganIdx: dayGanIdx, zhiIdx: dayZhiIdx, isDayMaster: true },
+                    { label: '월주 (月柱)', subLabel: '청년·사회·직업', ganIdx: monthGanIdx, zhiIdx: monthZhiIdx },
+                    { label: '연주 (年柱)', subLabel: '초년·조상·뿌리', ganIdx: yearGanIdx, zhiIdx: yearZhiIdx }
                 ];
 
-                // 오행 분포 및 신강/신약 계산
                 const analysisMetrics = calculateElementsAndStrength(pillars, dayGanIdx, monthZhiIdx);
-
-                // 대운(Daewoon) 계산
                 const daewoonData = calculateDaewoon(gender, yearGanIdx, monthGanIdx, monthZhiIdx, exactSolarForJieqi, prevJie, nextJie, sYear, dayGanIdx);
 
-                // 결과 객체 저장
+                // [수정됨] 음력 윤달 여부는 lunarObj.getMonth() < 0 으로 판별
+                const isLunarLeapResult = lunarObj.getMonth() < 0;
+
                 currentAnalysisData = {
                     name,
                     gender,
                     solarStr: `${sYear}년 ${sMonth}월 ${sDay}일`,
-                    lunarStr: `${lunarObj.getYear()}년 ${lunarObj.isLeap ? '(윤)' : ''}${Math.abs(lunarObj.getMonth())}월 ${lunarObj.getDay()}일`,
+                    lunarStr: `${lunarObj.getYear()}년 ${isLunarLeapResult ? '(윤)' : ''}${Math.abs(lunarObj.getMonth())}월 ${lunarObj.getDay()}일`,
                     timeStr: unknownTime ? '시간 미상' : `${String(hour).padStart(2, '0')}시 ${String(minute).padStart(2, '0')}분${isYajasi ? ' (야자시 적용)' : ''}`,
                     jieqiText,
                     pillars,
@@ -770,8 +665,7 @@
                     daewoon: daewoonData
                 };
 
-                // UI 렌더링
-                renderDashboard(currentAnalysisData);
+                renderDashboard(currentAnalysisData, Boolean(event));
 
             } catch (err) {
                 console.error(err);
@@ -779,9 +673,6 @@
             }
         }
 
-        /**
-         * 4. 오행 분포, 신강/신약, 용신 산출 알고리즘
-         */
         function calculateElementsAndStrength(pillars, dayGanIdx, monthZhiIdx) {
             const scores = { '목': 0, '화': 0, '토': 0, '금': 0, '수': 0 };
             const counts = { '목': 0, '화': 0, '토': 0, '금': 0, '수': 0 };
@@ -794,13 +685,8 @@
                 counts[ganEl] += 1;
                 counts[zhiEl] += 1;
 
-                // 명리학 가중치: 천간 10점, 일반 지지 12점, 월지(계절 사령) 25점
                 scores[ganEl] += 10;
-                if (idx === 2) { // 월주(월지)
-                    scores[zhiEl] += 25;
-                } else {
-                    scores[zhiEl] += 12;
-                }
+                scores[zhiEl] += (idx === 2) ? 25 : 12;
             });
 
             const totalScore = Object.values(scores).reduce((a, b) => a + b, 0);
@@ -809,14 +695,13 @@
                 percentages[el] = Math.round((scores[el] / totalScore) * 100);
             }
 
-            // 신강 / 신약 판별: 나를 돕는 세력(비겁 + 인성) 비율 계산
             const elOrder = ['목', '화', '토', '금', '수'];
             const meEl = CHEONGAN[dayGanIdx].element;
             const meIdx = elOrder.indexOf(meEl);
-            const resourceEl = elOrder[(meIdx + 4) % 5]; // 인성 (나를 생하는 오행)
-            const outputEl = elOrder[(meIdx + 1) % 5];   // 식상 (내가 생하는 오행)
-            const wealthEl = elOrder[(meIdx + 2) % 5];   // 재성 (내가 극하는 오행)
-            const powerEl = elOrder[(meIdx + 3) % 5];    // 관성 (나를 극하는 오행)
+            const resourceEl = elOrder[(meIdx + 4) % 5];
+            const outputEl = elOrder[(meIdx + 1) % 5];
+            const wealthEl = elOrder[(meIdx + 2) % 5];
+            const powerEl = elOrder[(meIdx + 3) % 5];
 
             const supportScore = scores[meEl] + scores[resourceEl];
             const supportRatio = Math.round((supportScore / totalScore) * 100);
@@ -828,7 +713,6 @@
 
             if (supportRatio >= 68) {
                 strengthType = '극신강 (極身强)';
-                // 억부용신: 식상 또는 재성으로 설기
                 if (scores[outputEl] <= scores[wealthEl]) {
                     yongsin = outputEl;
                     heesin = wealthEl;
@@ -840,22 +724,18 @@
                 }
             } else if (supportRatio >= 53) {
                 strengthType = '신강 (身强)';
-                // 관성 또는 식상/재성 중 가장 부족한 오행 보완
-                const candidates = [outputEl, wealthEl, powerEl];
-                candidates.sort((a, b) => scores[a] - scores[b]);
+                const candidates = [outputEl, wealthEl, powerEl].sort((a, b) => scores[a] - scores[b]);
                 yongsin = candidates[0];
                 heesin = candidates[1];
                 yongsinReason = '주도적인 기운의 균형을 잡아주는 억부 조화 용신';
             } else if (supportRatio >= 44) {
                 strengthType = '중화 (中和)';
-                // 가장 부족한 오행을 보완하여 순환 유도
                 const allSorted = [...elOrder].sort((a, b) => scores[a] - scores[b]);
                 yongsin = allSorted[0];
                 heesin = allSorted[1];
                 yongsinReason = '오행의 순환을 매끄럽게 잇는 통관·보완 용신';
             } else if (supportRatio >= 28) {
                 strengthType = '신약 (身弱)';
-                // 인성 또는 비겁으로 생조
                 if (scores[resourceEl] <= scores[meEl]) {
                     yongsin = resourceEl;
                     heesin = meEl;
@@ -872,7 +752,6 @@
                 yongsinReason = '뿌리를 내리고 기운을 북돋우는 인성·비겁 용신';
             }
 
-            // 조후 보정 (한겨울 亥子丑월 출생 화기 부족 시 화 보완, 한여름 巳午未월 출생 수기 부족 시 수 보완)
             const monthZhiHanja = JIJI[monthZhiIdx].hanja;
             if (['亥', '子', '丑'].includes(monthZhiHanja) && scores['화'] === 0) {
                 yongsin = '화';
@@ -897,18 +776,13 @@
             };
         }
 
-        /**
-         * 5. 대운(大運) 및 대운수 계산 알고리즘
-         */
         function calculateDaewoon(gender, yearGanIdx, monthGanIdx, monthZhiIdx, exactSolar, prevJie, nextJie, birthYear, dayGanIdx) {
-            // 양남음녀 순행, 음남양녀 역행
             const isYearYang = (yearGanIdx % 2 === 0);
             const isMale = (gender === 'M');
             const isForward = (isYearYang && isMale) || (!isYearYang && !isMale);
 
-            // 대운수 계산: 순행이면 다음 절기까지 일수 / 3, 역행이면 이전 절기까지 일수 / 3
             const birthDateObj = new Date(exactSolar.getYear(), exactSolar.getMonth() - 1, exactSolar.getDay(), exactSolar.getHour(), exactSolar.getMinute());
-            let targetJieSolar = isForward ? nextJie.getSolar() : prevJie.getSolar();
+            const targetJieSolar = isForward ? nextJie.getSolar() : prevJie.getSolar();
             const jieDateObj = new Date(targetJieSolar.getYear(), targetJieSolar.getMonth() - 1, targetJieSolar.getDay(), targetJieSolar.getHour(), targetJieSolar.getMinute());
 
             const diffMs = Math.abs(jieDateObj - birthDateObj);
@@ -917,7 +791,6 @@
             if (daewoonNum < 1) daewoonNum = 1;
             if (daewoonNum > 10) daewoonNum = 10;
 
-            // 10개 대운 (100세까지) 생성
             const list = [];
             for (let i = 1; i <= 10; i++) {
                 const step = isForward ? i : -i;
@@ -925,7 +798,7 @@
                 const zIdx = (monthZhiIdx + step + 120) % 12;
                 const startAge = daewoonNum + (i - 1) * 10;
                 const endAge = startAge + 9;
-                const startYear = birthYear + startAge - 1; // 한국 나이 기준 근사 연도
+                const startYear = birthYear + startAge - 1;
 
                 list.push({
                     ageRange: `${startAge}~${endAge}세`,
@@ -939,21 +812,13 @@
                 });
             }
 
-            return {
-                isForward,
-                daewoonNum,
-                list
-            };
+            return { isForward, daewoonNum, list };
         }
 
-        /**
-         * 6. 대시보드 UI 렌더링 함수
-         */
-        function renderDashboard(data) {
+        function renderDashboard(data, shouldScroll = true) {
             const section = document.getElementById('resultSection');
             section.classList.remove('hidden');
 
-            // 1) 상단 요약 배너 업데이트
             document.getElementById('resGenderBadge').textContent = data.gender === 'M' ? '乾命 (남성)' : '坤命 (여성)';
             document.getElementById('resNameTitle').textContent = `${data.name} 님의 사주명식`;
             document.getElementById('resDateInfo').textContent = `양력 ${data.solarStr} ${data.timeStr}  |  음력 ${data.lunarStr}`;
@@ -965,7 +830,6 @@
             const dm = CHEONGAN[data.dayGanIdx];
             document.getElementById('resDayMasterBadge').textContent = `${dm.hangul}${dm.element}(${dm.hanja}${ELEMENT_STYLES[dm.element].hanja}) · ${dm.desc}`;
 
-            // 2) 사주 원국 4기둥 카드 렌더링
             const pillarsGrid = document.getElementById('pillarsGrid');
             pillarsGrid.innerHTML = data.pillars.map(p => {
                 if (p.isUnknown) {
@@ -994,13 +858,10 @@
                 const zhiMainGanIdx = findGanIndex(zhi.mainHidden);
                 const zhiTenGod = getTenGod(data.dayGanIdx, zhiMainGanIdx);
                 const twelveStage = getTwelveStage(data.dayGanIdx, p.zhiIdx);
-
-                // 지장간 한글 변환
                 const hiddenHangul = zhi.hidden.map(h => CHEONGAN[findGanIndex(h)].hangul).join('·');
 
                 return `
                     <div class="rounded-2xl border ${p.isDayMaster ? 'border-gold-500 ring-2 ring-gold-500/20 bg-amber-50/20' : 'border-hanji-200 bg-white'} p-4 flex flex-col items-center justify-between text-center shadow-sm transition hover:shadow-md">
-                        <!-- Pillar Header -->
                         <div class="w-full pb-2.5 border-b border-hanji-100">
                             <div class="flex items-center justify-center gap-1">
                                 <span class="font-serif font-bold text-hanji-900 text-base">${p.label}</span>
@@ -1009,7 +870,6 @@
                             <div class="text-[11px] text-stone-400">${p.subLabel}</div>
                         </div>
 
-                        <!-- Cheongan (천간) -->
                         <div class="w-full my-3">
                             <div class="text-xs font-bold ${p.isDayMaster ? 'text-gold-600' : 'text-stone-600'} mb-1.5">${ganTenGod}</div>
                             <div class="w-20 h-20 mx-auto rounded-2xl ${ganStyle.bg} ${ganStyle.badgeText} shadow-md flex flex-col items-center justify-center border border-black/10">
@@ -1018,7 +878,6 @@
                             </div>
                         </div>
 
-                        <!-- Jiji (지지) -->
                         <div class="w-full mb-3">
                             <div class="w-20 h-20 mx-auto rounded-2xl ${zhiStyle.bg} ${zhiStyle.badgeText} shadow-md flex flex-col items-center justify-center border border-black/10">
                                 <span class="font-serif text-3xl font-black leading-none">${zhi.hanja}</span>
@@ -1027,7 +886,6 @@
                             <div class="text-xs font-bold text-stone-700 mt-1.5">${zhiTenGod}</div>
                         </div>
 
-                        <!-- Footer Info: 지장간 & 12운성 -->
                         <div class="w-full pt-2.5 border-t border-hanji-100 flex items-center justify-between text-[11px] text-stone-500 px-1">
                             <span title="지장간">지장간: <strong class="text-hanji-800">${hiddenHangul}</strong></span>
                             <span class="px-1.5 py-0.5 rounded bg-hanji-100 text-hanji-800 font-semibold">${twelveStage}</span>
@@ -1036,7 +894,6 @@
                 `;
             }).join('');
 
-            // 3) 오행 분포 차트 렌더링
             const m = data.metrics;
             const elOrder = ['목', '화', '토', '금', '수'];
             const chartContainer = document.getElementById('elementsChartContainer');
@@ -1061,9 +918,7 @@
                 `;
             }).join('');
 
-            // 오행 과다/부족 요약
             const maxEl = [...elOrder].sort((a, b) => m.percentages[b] - m.percentages[a])[0];
-            const minEl = [...elOrder].sort((a, b) => m.percentages[a] - m.percentages[b])[0];
             const zeroEls = elOrder.filter(el => m.counts[el] === 0);
 
             let summaryHtml = `가장 발달한 오행은 <strong>${maxEl}(${ELEMENT_STYLES[maxEl].hanja}) [${m.percentages[maxEl]}%]</strong>이며, `;
@@ -1074,7 +929,6 @@
             }
             document.getElementById('elementsSummaryBox').innerHTML = summaryHtml;
 
-            // 4) 신강/신약 및 용신 렌더링
             document.getElementById('strengthLabel').textContent = `${m.strengthType} (${m.supportRatio}%)`;
             document.getElementById('strengthBar').style.width = `${Math.min(95, Math.max(10, m.supportRatio))}%`;
 
@@ -1090,14 +944,13 @@
                 <p>용신인 <strong>${m.yongsin}(${yStyle.hanja})</strong>의 기운을 보충하기 위해 <strong>${yStyle.colorName}</strong> 계열의 소품이나 의상을 활용하고, 방위상 <strong>${yStyle.direction}</strong> 방향의 공간이 길합니다.</p>
             `;
 
-            // 5) 대운 타임라인 렌더링
             const dw = data.daewoon;
             document.getElementById('daewoonDirectionBadge').textContent = dw.isForward ? '순행(順行) 대운' : '역행(逆行) 대운';
             document.getElementById('daewoonNumberBadge').textContent = `대운수: ${dw.daewoonNum}세`;
 
-            const currentYear = 2026; // 현재 기준 연도
+            const currentYear = 2026;
             const birthYear = parseInt(document.getElementById('birthYear').value, 10);
-            const currentAge = currentYear - birthYear + 1; // 한국 나이 기준
+            const currentAge = currentYear - birthYear + 1;
 
             const dwContainer = document.getElementById('daewoonTimeline');
             dwContainer.innerHTML = dw.list.map(item => {
@@ -1124,34 +977,26 @@
                 `;
             }).join('');
 
-            // 6) 기본 풀이 탭 활성화 ('personality')
             switchReportTab('personality');
 
-            // 부드럽게 결과 영역으로 스크롤
-            section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            if (shouldScroll) {
+                section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
         }
 
-        /**
-         * 7. 심층 사주 풀이 리포트 생성기
-         */
         function switchReportTab(tabKey) {
             if (!currentAnalysisData) return;
 
-            // 탭 버튼 스타일 갱신
             document.querySelectorAll('.report-tab-btn').forEach(btn => {
                 const key = btn.getAttribute('data-tab');
                 if (key === tabKey) {
-                    if (key === 'year2026') {
-                        btn.className = 'report-tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-rose-700 text-white shadow-sm transition';
-                    } else {
-                        btn.className = 'report-tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-[#1C1917] text-gold-400 shadow-sm transition';
-                    }
+                    btn.className = key === 'year2026'
+                        ? 'report-tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-rose-700 text-white shadow-sm transition'
+                        : 'report-tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-[#1C1917] text-gold-400 shadow-sm transition';
                 } else {
-                    if (key === 'year2026') {
-                        btn.className = 'report-tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-100 transition';
-                    } else {
-                        btn.className = 'report-tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-hanji-100 text-hanji-800 hover:bg-hanji-200 transition';
-                    }
+                    btn.className = key === 'year2026'
+                        ? 'report-tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-100 transition'
+                        : 'report-tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-hanji-100 text-hanji-800 hover:bg-hanji-200 transition';
                 }
             });
 
@@ -1164,48 +1009,17 @@
             const m = data.metrics;
             const roles = m.elRoles;
 
-            // 일간별 핵심 성격 데이터베이스
             const dmProfiles = {
-                '甲': {
-                    title: '하늘을 향해 뻗어가는 거목(巨木), 갑목(甲木)',
-                    core: '굽히지 않는 기개와 진취적인 개척 정신을 지녔습니다. 새로운 일을 기획하고 앞장서서 이끄는 리더십이 뛰어나며, 자존심과 명예를 중시합니다. 한 번 목표를 정하면 우직하게 밀고 나가는 추진력이 강점이나, 때로는 융통성이 부족해 주변과 마찰을 빚을 수 있으므로 부드러운 경청의 자세를 더하면 대성합니다.'
-                },
-                '乙': {
-                    title: '어떤 환경에서도 꽃을 피우는 화초(花草), 을목(乙木)',
-                    core: '유연한 적응력과 강인한 생활력을 겸비했습니다. 겉으로는 온화하고 부드러워 보이지만 내면에는 끈질긴 생명력과 현실 감각이 자리 잡고 있습니다. 사람들과 두루 어울리는 친화력이 뛰어나며, 위기 상황에서도 실리를 챙기며 유연하게 돌파하는 지혜가 돋보입니다.'
-                },
-                '丙': {
-                    title: '세상을 밝게 비추는 태양(太陽), 병화(丙火)',
-                    core: '열정적이고 공명정대하며 숨김이 없는 솔직한 성품입니다. 어디서나 존재감이 뚜렷하고 주변 사람들에게 활력을 불어넣는 긍정적인 에너지의 소유자입니다. 예의와 명분을 중시하며 추진력이 빠르지만, 감정의 기복을 다스리고 마무리를 꼼꼼히 챙기면 더욱 큰 신뢰를 얻습니다.'
-                },
-                '丁': {
-                    title: '어둠을 밝히는 은은한 촛불(燭火), 정화(丁火)',
-                    core: '섬세한 감수성과 예리한 통찰력, 그리고 타인을 배려하는 따뜻한 헌신성을 지녔습니다. 겉으로 요란하지 않으면서도 핵심을 꿰뚫어 보는 집중력이 탁월하며, 한 분야를 깊이 파고드는 전문성이 강합니다. 내면의 열정을 꾸준히 유지하면 늦을수록 더욱 빛나는 대기만성형 기질입니다.'
-                },
-                '戊': {
-                    title: '묵직하게 자리를 지키는 태산(泰山), 무토(戊土)',
-                    core: '중후한 신뢰감과 포용력을 갖춘 대장부 같은 기질입니다. 쉽게 흔들리지 않는 뚝심이 있어 주변 사람들이 의지하는 든든한 버팀목 역할을 합니다. 신용을 목숨처럼 여기며 큰 그림을 그리는 능력이 뛰어나지만, 변화를 두려워하지 않고 새로운 흐름을 받아들이면 재물과 명예가 함께 따릅니다.'
-                },
-                '己': {
-                    title: '만물을 길러내는 비옥한 옥토(沃土), 기토(己土)',
-                    core: '실속 있고 다재다능하며 현실적인 판단력이 매우 뛰어납니다. 타인의 마음을 잘 헤아리는 섬세함과 포용력을 동시에 지녔으며, 맡은 바 책임을 묵묵히 완수하는 성실함이 무기입니다. 자기 관리가 철저하고 실리를 중시하여 안정적인 기반을 차곡차곡 쌓아가는 능력이 탁월합니다.'
-                },
-                '庚': {
-                    title: '단단하게 제련된 무쇠(鋼鐵), 경금(庚金)',
-                    core: '결단력과 의리가 뚜렷하며 옳고 그름이 분명한 개혁가적 기질입니다. 맺고 끊음이 확실하고 어려운 난관 앞에서도 물러서지 않는 강단과 실행력을 지녔습니다. 불의를 참지 못하는 정의감이 강점이며, 거친 원석이 불(화)과 물(수)을 만나 명검이 되듯 끊임없는 자기 계발을 통해 큰 인물로 성장합니다.'
-                },
-                '辛': {
-                    title: '세공을 마친 영롱한 보석(寶石), 신금(辛金)',
-                    core: '예리한 분석력과 깔끔한 완벽주의, 그리고 남다른 미적 감각을 지녔습니다. 자존감이 높고 자신의 영역을 확실히 지키며, 사물의 본질과 디테일을 정확히 포착하는 능력이 뛰어납니다. 냉철한 이성과 섬세한 감성을 겸비하여 전문직이나 예술, 기획 분야에서 독보적인 가치를 발휘합니다.'
-                },
-                '壬': {
-                    title: '모든 것을 품는 넓은 바다(大海), 임수(壬水)',
-                    core: '깊은 지혜와 거침없는 포부, 그리고 유연한 사고방식을 지녔습니다. 스케일이 크고 두뇌 회전이 빠르며, 어떤 그릇에도 담길 수 있는 포용력과 임기응변 능력이 탁월합니다. 속내를 쉽게 드러내지 않는 신중함이 있으며, 큰 흐름을 읽는 통찰력으로 시대를 앞서가는 성취를 이룹니다.'
-                },
-                '癸': {
-                    title: '대지를 적시는 고요한 단비(甘雨), 계수(癸水)',
-                    core: '총명하고 순수하며 타인의 감정에 깊이 공감하는 섬세한 지혜의 소유자입니다. 조용히 스며들어 상황을 변화시키는 부드러운 카리스마가 있으며, 기획력과 아이디어가 풍부합니다. 환경 변화에 민감하게 반응하는 만큼 마음의 중심을 단단히 잡으면 지혜와 재복이 끊이지 않습니다.'
-                }
+                '甲': { title: '하늘을 향해 뻗어가는 거목(巨木), 갑목(甲木)', core: '굽히지 않는 기개와 진취적인 개척 정신을 지녔습니다. 새로운 일을 기획하고 앞장서서 이끄는 리더십이 뛰어나며, 자존심과 명예를 중시합니다. 한 번 목표를 정하면 우직하게 밀고 나가는 추진력이 강점이나, 때로는 융통성이 부족해 주변과 마찰을 빚을 수 있으므로 부드러운 경청의 자세를 더하면 대성합니다.' },
+                '乙': { title: '어떤 환경에서도 꽃을 피우는 화초(花草), 을목(乙木)', core: '유연한 적응력과 강인한 생활력을 겸비했습니다. 겉으로는 온화하고 부드러워 보이지만 내면에는 끈질긴 생명력과 현실 감각이 자리 잡고 있습니다. 사람들과 두루 어울리는 친화력이 뛰어나며, 위기 상황에서도 실리를 챙기며 유연하게 돌파하는 지혜가 돋보입니다.' },
+                '丙': { title: '세상을 밝게 비추는 태양(太陽), 병화(丙火)', core: '열정적이고 공명정대하며 숨김이 없는 솔직한 성품입니다. 어디서나 존재감이 뚜렷하고 주변 사람들에게 활력을 불어넣는 긍정적인 에너지의 소유자입니다. 예의와 명분을 중시하며 추진력이 빠르지만, 감정의 기복을 다스리고 마무리를 꼼꼼히 챙기면 더욱 큰 신뢰를 얻습니다.' },
+                '丁': { title: '어둠을 밝히는 은은한 촛불(燭火), 정화(丁火)', core: '섬세한 감수성과 예리한 통찰력, 그리고 타인을 배려하는 따뜻한 헌신성을 지녔습니다. 겉으로 요란하지 않으면서도 핵심을 꿰뚫어 보는 집중력이 탁월하며, 한 분야를 깊이 파고드는 전문성이 강합니다. 내면의 열정을 꾸준히 유지하면 늦을수록 더욱 빛나는 대기만성형 기질입니다.' },
+                '戊': { title: '묵직하게 자리를 지키는 태산(泰山), 무토(戊土)', core: '중후한 신뢰감과 포용력을 갖춘 대장부 같은 기질입니다. 쉽게 흔들리지 않는 뚝심이 있어 주변 사람들이 의지하는 든든한 버팀목 역할을 합니다. 신용을 목숨처럼 여기며 큰 그림을 그리는 능력이 뛰어나지만, 변화를 두려워하지 않고 새로운 흐름을 받아들이면 재물과 명예가 함께 따릅니다.' },
+                '己': { title: '만물을 길러내는 비옥한 옥토(沃土), 기토(己土)', core: '실속 있고 다재다능하며 현실적인 판단력이 매우 뛰어납니다. 타인의 마음을 잘 헤아리는 섬세함과 포용력을 동시에 지녔으며, 맡은 바 책임을 묵묵히 완수하는 성실함이 무기입니다. 자기 관리가 철저하고 실리를 중시하여 안정적인 기반을 차곡차곡 쌓아가는 능력이 탁월합니다.' },
+                '庚': { title: '단단하게 제련된 무쇠(鋼鐵), 경금(庚金)', core: '결단력과 의리가 뚜렷하며 옳고 그름이 분명한 개혁가적 기질입니다. 맺고 끊음이 확실하고 어려운 난관 앞에서도 물러서지 않는 강단과 실행력을 지녔습니다. 불의를 참지 못하는 정의감이 강점이며, 거친 원석이 불(화)과 물(수)을 만나 명검이 되듯 끊임없는 자기 계발을 통해 큰 인물로 성장합니다.' },
+                '辛': { title: '세공을 마친 영롱한 보석(寶石), 신금(辛金)', core: '예리한 분석력과 깔끔한 완벽주의, 그리고 남다른 미적 감각을 지녔습니다. 자존감이 높고 자신의 영역을 확실히 지키며, 사물의 본질과 디테일을 정확히 포착하는 능력이 뛰어납니다. 냉철한 이성과 섬세한 감성을 겸비하여 전문직이나 예술, 기획 분야에서 독보적인 가치를 발휘합니다.' },
+                '壬': { title: '모든 것을 품는 넓은 바다(大海), 임수(壬水)', core: '깊은 지혜와 거침없는 포부, 그리고 유연한 사고방식을 지녔습니다. 스케일이 크고 두뇌 회전이 빠르며, 어떤 그릇에도 담길 수 있는 포용력과 임기응변 능력이 탁월합니다. 속내를 쉽게 드러내지 않는 신중함이 있으며, 큰 흐름을 읽는 통찰력으로 시대를 앞서가는 성취를 이룹니다.' },
+                '癸': { title: '대지를 적시는 고요한 단비(甘雨), 계수(癸水)', core: '총명하고 순수하며 타인의 감정에 깊이 공감하는 섬세한 지혜의 소유자입니다. 조용히 스며들어 상황을 변화시키는 부드러운 카리스마가 있으며, 기획력과 아이디어가 풍부합니다. 환경 변화에 민감하게 반응하는 만큼 마음의 중심을 단단히 잡으면 지혜와 재복이 끊이지 않습니다.' }
             };
 
             if (tabKey === 'personality') {
@@ -1336,9 +1150,8 @@
             }
 
             if (tabKey === 'year2026') {
-                // 2026년 병오년(丙午年) - 천간 丙(화), 지지 午(화)의 강력한 양화(陽火)의 해
-                const bingTenGod = getTenGod(data.dayGanIdx, 2); // 丙(index 2)
-                const wuMainGanIdx = findGanIndex(JIJI[6].mainHidden); // 午의 본기 丁(index 3)
+                const bingTenGod = getTenGod(data.dayGanIdx, 2);
+                const wuMainGanIdx = findGanIndex(JIJI[6].mainHidden);
                 const wuTenGod = getTenGod(data.dayGanIdx, wuMainGanIdx);
 
                 const isFireYongsin = (m.yongsin === '화' || m.heesin === '화' || m.yongsin === '토');
@@ -1368,7 +1181,6 @@
             return '';
         }
 
-        // 초기 로드 시 기본 사주 데이터로 자동 실행하여 즉시 대시보드 경험 제공
         window.addEventListener('DOMContentLoaded', () => {
             handleAnalyze();
         });
